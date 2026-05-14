@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Клінінг Одеса | Підтримка ЗСУ</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --accent-yellow: #FFD600;
+            --main-blue: #2463EB;
+            --light-blue: #E8F0FE;
+            --dark-blue: #183153;
+            --white: #fff;
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: var(--light-blue);
+            color: var(--dark-blue);
+            line-height: 1.6;
+        }
+
+        /* --- Навігація --- */
+        nav {
+            background: var(--white);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--dark-blue);
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        nav a:hover {
+            color: var(--main-blue);
+        }
+
+        header {
+            background: var(--main-blue);
+            color: var(--white);
+            padding: 3rem 0 2rem;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.7rem;
+            margin: 0 0 1rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        header h2 {
+            font-size: 1.25rem;
+            font-weight: 400;
+            margin: 0 1rem 0.5rem;
+        }
+        .support {
+            display: inline-block;
+            background: var(--accent-yellow);
+            color: var(--main-blue);
+            font-weight: 700;
+            padding: 0.2em 0.9em;
+            border-radius: 30px;
+            margin-top: 0.7em;
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 2em auto;
+            padding: 1.5em;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(36,99,235,0.09);
+        }
+
+        section { margin-bottom: 3em; scroll-margin-top: 80px; }
+
+        .about {
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        /* --- Послуги та Кнопки детальніше --- */
+        .services {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5em;
+            justify-content: center;
+        }
+        .service-block {
+            flex: 1 1 230px;
+            background: #f8fafd;
+            border-radius: 14px;
+            padding: 1.5em;
+            text-align: center;
+            border: 1px solid #e1e8f0;
+        }
+        .highlight {
+            color: var(--main-blue);
+            font-weight: bold;
+            display: block;
+            margin: 0.5em 0;
+        }
+        .details-btn {
+            background: none;
+            border: 1px solid var(--main-blue);
+            color: var(--main-blue);
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            font-family: inherit;
+            font-weight: 600;
+        }
+        .details-btn:hover {
+            background: var(--main-blue);
+            color: white;
+        }
+
+        /* --- Калькулятор --- */
+        .calc-container {
+            background: var(--light-blue);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 1em;
+        }
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .calc-input, .calc-select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-family: inherit;
+        }
+        .calc-result {
+            grid-column: 1 / -1;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--main-blue);
+            margin-top: 10px;
+        }
+
+        /* --- Таблиця --- */
+        .prices-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--light-blue);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .prices-table th, .prices-table td { padding: 1em; text-align: left; }
+        .prices-table th { background: var(--main-blue); color: var(--white); }
+        .prices-table tr:not(:last-child) td { border-bottom: 1px solid #d1dbe7; }
+
+        /* --- Плаваюча кнопка та Кнопка Вгору --- */
+        .floating-contact {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+        .contact-trigger {
+            width: 60px;
+            height: 60px;
+            background: var(--main-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .contact-menu {
+            position: absolute;
+            bottom: 70px;
+            left: 0;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .contact-menu.active { display: flex; }
+        .contact-item {
+            padding: 10px 20px;
+            border-radius: 30px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+        .bg-tg { background: #0088cc; }
+        .bg-vb { background: #7360f2; }
+        .bg-ph { background: #4CAF50; }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background: var(--dark-blue);
+            color: white;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 20px;
+        }
+
+        /* --- Модальне вікно --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--accent-yellow);
+            color: var(--main-blue);
+            text-decoration: none;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border-radius: 30px;
+            padding: 0.7em 2em;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        .cta-btn:hover { background: var(--main-blue); color: white; }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            color: var(--dark-blue);
+        }
+
+        @media (max-width: 600px) {
+            .calc-grid { grid-template-columns: 1fr; }
+            header h1 { font-size: 1.8rem; }
+            nav { gap: 10px; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#about">Про нас</a>
+    <a href="#services">Послуги</a>
+    <a href="#prices">Ціни</a>
+    <a href="#contacts">Контакти</a>
+</nav>
+
+<header>
+    <h1>Якісний Клінінг в Одесі</h1>
+    <h2>Підлітки–Початківці з реальним досвідом. Працюємо для вас та ЗСУ!</h2>
+    <div class="support">15% доходу — на ЗСУ</div>
+</header>
+
+<div class="container">
+    <section id="about" class="about">
+        <p>Ми — креативні та відповідальні підлітки. Використовуємо пароочисник та професійну хімію. Гарантуємо якість або повернемо кошти!</p>
+    </section>
+
+    <section id="services">
+        <h3 style="text-align:center">Наші послуги</h3>
+        <div class="services">
+            <div class="service-block">
+                <div style="font-size:2.5em">🧹</div>
+                <span class="highlight">Підтримуюче</span>
+                <p>Для регулярної чистоти</p>
+                <button class="details-btn" onclick="openModal('support-list')">Що входить?</button>
+            </div>
+            <div class="service-block">
+                <div style="font-size:2.5em">🧼</div>
+                <span class="highlight">Генеральне</span>
+                <p>Повна дезінфекція та блиск</p>
+                <button class="details-btn" onclick="openModal('deep-list')">Що входить?</button>
+            </div>
+            <div class="service-block">
+                <div style="font-size:2.5em">🛠️</div>
+                <span class="highlight">Після ремонту</span>
+                <p>Видалення пилу та фуги</p>
+                <button class="details-btn" onclick="openModal('post-renov-list')">Що входить?</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="calc">
+        <h3 style="text-align:center">🧮 Калькулятор вартості</h3>
+        <div class="calc-container">
+            <div class="calc-grid">
+                <div>
+                    <label>Площа (м²):</label>
+                    <input type="number" id="calc-area" class="calc-input" placeholder="Наприклад: 45" oninput="calculate()">
+                </div>
+                <div>
+                    <label>Тип прибирання:</label>
+                    <select id="calc-type" class="calc-select" onchange="calculate()">
+                        <option value="30">Підтримуюче (від 30 грн/м²)</option>
+                        <option value="80">Генеральне (від 80 грн/м²)</option>
+                        <option value="130">Після ремонту (від 130 грн/м²)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="calc-result">Орієнтовна ціна: <span id="total-price">0</span> грн</div>
+        </div>
+    </section>
+
+    <section id="prices">
+        <h3 style="text-align:center">Прайс-лист</h3>
+        <table class="prices-table">
+            <tr><th>Тип</th><th>Ціна за м²</th></tr>
+            <tr><td>Підтримуюче</td><td>від 30 грн</td></tr>
+            <tr><td>Генеральне</td><td>від 80 грн</td></tr>
+            <tr><td>Після ремонту</td><td>від 130 грн</td></tr>
+        </table>
+    </section>
+
+    <section id="contacts" style="text-align:center">
+        <b>Готові замовити? Домовимось про зручний час!</b>
+        <br><br>
+        <a href="https://t.me/cleanforua" target="_blank" class="cta-btn">Написати в Telegram</a>
+    </section>
+</div>
+
+<footer>
+    Одеса, Україна | +38 (066) 086-44-60
+</footer>
+
+<div class="floating-contact">
+    <div class="contact-menu" id="contactMenu">
+        <a href="https://t.me/cleanforua" class="contact-item bg-tg">Telegram</a>
+        <a href="viber://chat?number=%2B380660864460" class="contact-item bg-vb">Viber</a>
+        <a href="tel:+380660864460" class="contact-item bg-ph">Дзвінок</a>
+    </div>
+    <div class="contact-trigger" onclick="toggleContacts()">📞</div>
+</div>
+
+<a href="#" class="back-to-top" id="backToTop">↑</a>
+
+<div class="modal" id="modalOverlay" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script>
+    // Калькулятор
+    function calculate() {
+        const area = document.getElementById('calc-area').value;
+        const pricePerMeter = document.getElementById('calc-type').value;
+        const total = area * pricePerMeter;
+        document.getElementById('total-price').innerText = area > 0 ? total : 0;
+    }
+
+    // Меню контактів
+    function toggleContacts() {
+        document.getElementById('contactMenu').classList.toggle('active');
+    }
+
+    // Кнопка вгору
+    window.onscroll = function() {
+        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+            document.getElementById('backToTop').style.display = "flex";
+        } else {
+            document.getElementById('backToTop').style.display = "none";
+        }
+    };
+
+    // Чек-листи
+    const checklists = {
+        'support-list': '<h3>Підтримуюче прибирання:</h3><ul><li>Вологе прибирання підлоги та плінтусів</li><li>Протирання пилу з відкритих поверхонь</li><li>Миття дзеркал та скляних поверхонь</li><li>Чистка сантехніки (зовні)</li><li>Виніс сміття</li></ul>',
+        'deep-list': '<h3>Генеральне прибирання:</h3><ul><li>Все, що в підтримуючому +</li><li>Миття фасадів кухні (знежирення)</li><li>Глибока чистка ванної та туалету (видалення нальоту)</li><li>Протирання освітлювальних приладів</li><li>Миття вікон (за домовленістю)</li><li>Прибирання у важкодоступних місцях</li></ul>',
+        'post-renov-list': '<h3>Після ремонту:</h3><ul><li>Видалення будівельного пилу зі стін, стель та меблів</li><li>Очищення від слідів затирки, фарби, скотчу</li><li>Миття вікон та рам після встановлення</li><li>Глибоке миття підлоги спецзасобами</li></ul>'
+    };
+
+    function openModal(id) {
+        document.getElementById('modalBody').innerHTML = checklists[id];
+        document.getElementById('modalOverlay').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('modalOverlay').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
